@@ -1,6 +1,6 @@
 # [Primary keyword]
 
-Write the brief at Grade 8 or lower. Use short sentences and familiar words. Keep all research, citations, links and verification notes in the separate evidence file.
+Write both files at Grade 8 or lower. Lead with the point and make each heading, bullet or table row easy to grasp at a glance. Use page names, question wording and named links. Keep raw IDs in the working data. Use short sentences and familiar words. Keep all research, citations, links and verification notes in the separate evidence file.
 
 **Status:** Ready to draft  
 **Query:** [Exact query]  
@@ -46,6 +46,8 @@ End the writer’s brief here. Deliver the companion evidence file separately.
 
 # Companion evidence file template
 
+Start with what Google showed, what the pages answered, and what we changed in the outline. Use plain headings and short notes. Break up wide or dense tables when a short list makes the same facts easier to follow. Put each named source link next to the finding it supports.
+
 Save this material separately as `<topic>-evidence.md`. Link back to the writer’s brief.
 
 ## Appendix A. Search snapshot and competitor evidence
@@ -74,7 +76,7 @@ Use **Verified text fragment**, **Manually located**, or **Unresolved** for matc
 | Reader decision | Exact search wording | Top-five coverage | Opportunity and reason | Planned heading or exclusion |
 |---|---|---|---|---|
 
-Group retained questions into 3–5 clusters when supported. Map every priority cluster to the outline. Keep the competitive case for the main contribution here. Show a shared limitation in at least two ranked pages or explain why the proposed tool or worked example is clearer than what was inspected. State access limits and explain exclusions. Record candidate passages, the observed claims they address, and the sources and qualifications each needs.
+Group retained questions into 3–5 clusters when supported. Map every priority cluster to the outline. Keep the competitive case for the main contribution here. Check the proposed contribution against all selected pages. Show what the reader can do with it that the combined results do less well. State access limits and explain exclusions. Record candidate passages, the observed claims they address, and the sources and qualifications each needs.
 
 ### Evidence-to-outline check
 
