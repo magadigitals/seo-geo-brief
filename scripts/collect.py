@@ -3,6 +3,7 @@ import argparse
 from datetime import datetime, timezone
 import json
 import os
+import re
 from pathlib import Path
 import sys
 from urllib.error import HTTPError, URLError
@@ -43,10 +44,12 @@ def blocks(rows):
             yield block
 
 
-def collect(key, query, country, language, location, device):
+def collect(key, query, country, language, location, device, fresh=False):
     params = dict(engine="google", q=query, gl=country, hl=language, device=device)
     if location:
         params["location"] = location
+    if fresh:
+        params["no_cache"] = "true"
     serp = search(key, **params)
     overview = serp.get("ai_overview") or {}
     status = "not_returned"
@@ -82,6 +85,18 @@ def collect(key, query, country, language, location, device):
     }
 
 
+def relevance_warning(query, organic):
+    stop = {"a", "an", "and", "for", "how", "in", "is", "of", "on", "the", "to", "you", "your"}
+    terms = set(re.findall(r"\w+", query.casefold())) - stop
+    top = organic[:5]
+    if not terms or len(top) < 2:
+        return False
+    matches = sum(len(terms & set(re.findall(r"\w+", (
+        row.get("title", "") + " " + row.get("snippet", "")
+    ).casefold()))) >= min(2, len(terms)) for row in top)
+    return matches < 2
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("keyword")
@@ -89,6 +104,7 @@ def main():
     parser.add_argument("--language", default="en")
     parser.add_argument("--location", help="SerpAPI location, e.g. Lagos, Nigeria")
     parser.add_argument("--device", choices=["desktop", "mobile", "tablet"], default="desktop")
+    parser.add_argument("--fresh", action="store_true", help="Request a fresh exact-query snapshot")
     args = parser.parse_args()
     key = os.environ.get("SERPAPI_API_KEY")
     if not key:
@@ -100,9 +116,12 @@ def main():
     if not key:
         parser.exit(2, "Set SERPAPI_API_KEY or configure the local credential file.\n")
     try:
-        evidence = collect(key, args.keyword, args.country, args.language, args.location, args.device)
+        evidence = collect(key, args.keyword, args.country, args.language, args.location, args.device, fresh=args.fresh)
     except SearchError as exc:
         parser.exit(1, f"{exc}\n")
+    if relevance_warning(args.keyword, evidence["organic"]):
+        print("Search relevance warning: few top results share meaningful query terms. Review before using this snapshot.",
+              file=sys.stderr)
     # Avoid propagating credentials even if a returned field echoes the request.
     sys.stdout.write(json.dumps(evidence, ensure_ascii=False, indent=2).replace(key, "[redacted]") + "\n")
 

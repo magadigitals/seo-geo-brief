@@ -30,7 +30,7 @@ Under each major heading, use these fields:
 - **What to include** · Specify the minimum example, table, feature or other deliverable and its parts.
 - **Notes** · Give essential writing conditions or limits. Put source links in the evidence file.
 
-State **FAQ: Yes** or **FAQ: No**. Use Yes only for at least three distinct, useful follow-ups with supported answers. Give them a labeled FAQ H2 with exact H3 questions and direct answers. With fewer than three, place each remaining question and answer under its most relevant main heading and record No. Put the coverage audit in the evidence file.
+End the outline with one FAQ H2. Give three to five distinct H3 questions and a direct answer beneath each. Use relevant People Also Ask questions left over from the main outline and add useful editorial follow-ups. Put the question sources and coverage decisions in the evidence file.
 
 ## 4. Key constraints
 
@@ -90,7 +90,7 @@ Check each high-priority demand item and substantive overview claim. A heading o
 | Exact question | Covered: Yes or No | Exact heading and answer, or reason for exclusion |
 |---|---|---|
 
-Assign every retained question once. Research every open priority question and give the strongest supported answer, including any limit that affects the reader. Record **FAQ: Yes** with at least three distinct questions assigned to it, or **FAQ: No** with the main-outline locations that already answer the useful follow-ups.
+Assign every retained question once. Research every open priority question and give the strongest supported answer, including any limit that affects the reader. Record the three to five FAQ questions and distinguish Google questions from editorial follow-ups.
 
 
 ### Competitive case
@@ -105,6 +105,13 @@ Record whether SerpAPI returned an overview for the exact query. Summarize repea
 
 Name the main question, where the early answer appears, and what a complete answer requires. Match every required part to a specific heading and answer or action. Fix missing coverage before handoff.
 
-### Second review
+### Can this outline improve on page one?
 
-Use the editorial review checklist. For each check, record Pass or Fix, the exact outline wording or heading that supports the decision, and any repair. Keep the final format-check result here.
+| Reader decision | What the ranked pages deliver, with named links | Exact answer or asset in our outline | What the reader gains |
+|---|---|---|---|
+
+Use the same decisions across all five comparable pages. Show where a competitor does as well or better. Record **Page-one advantage: Demonstrated in the five-page comparison** only when the comparison supports it. Otherwise record **Page-one advantage: Not established** and explain the scope.
+
+## Final review
+
+Use the exact headings and four counts in the editorial review instructions. Quote the brief for each verdict. Explain the decision and any limit in plain language.
